@@ -48,7 +48,7 @@ export const profile: Profile = {
   phone: "+34 656 791 696",
   github: "https://github.com/sergiozap13",
   linkedin: "https://www.linkedin.com/in/sergio-zapata-de-la-hoz-80a437185/",
-  bio: "Ingeniero de Software y Analista Técnico especializado en el diseño y desarrollo de arquitecturas eficientes. Combino una sólida base en backend (Java, Spring Boot, SQL) con un enfoque en Clean Code y optimización extrema de rendimiento. Destaco por mi capacidad para interlocutar directamente con Product Owners (POs), traduciendo requisitos de negocio complejos en soluciones técnicas escalables y robustas. Actualmente expandiendo mi stack hacia el ecosistema moderno (Astro, Tailwind), automatización (n8n, IA) y desarrollo con agentes de IA (Opencode / Claude)."
+  bio: "Ingeniero de Software y Analista Técnico especializado en el diseño y desarrollo de arquitecturas eficientes. Combino una sólida base en backend (Java, Spring Boot, SQL) con un enfoque en Clean Code y optimización de rendimiento. Formo parte de un equipo de analistas que trabaja codo con codo con Product Owners (POs), ayudando a traducir requisitos de negocio complejos en soluciones técnicas escalables y robustas. Actualmente expandiendo mi stack hacia el ecosistema moderno (Astro, Tailwind), automatización (n8n, IA) y desarrollo con agentes de IA (Opencode / Claude)."
 };
 
 export const experience: Experience[] = [
@@ -59,7 +59,7 @@ export const experience: Experience[] = [
     startDate: "Nov 2025",
     endDate: "Presente",
     bullets: [
-      "Lidero la toma de requisitos y el refinamiento técnico trabajando de forma directa con los Product Owners (POs) de una cuenta corporativa de gran escala, asegurando la alineación entre las necesidades de negocio y la viabilidad técnica.",
+      "Formo parte de un equipo de analistas que participa en la toma de requisitos y el refinamiento técnico junto a los Product Owners (POs) de una cuenta corporativa de gran escala, aportando mi visión técnica para alinear necesidades de negocio y viabilidad.",
       "Diseño y arquitectura de nuevos módulos B2C de alto impacto (sistemas de gamificación, banners dinámicos de promociones y flujos de canjeo de saldos/pagos), aplicando arquitectura por capas.",
       "Garantizo la entrega de código optimizado (Clean Code), eliminando cuellos de botella algorítmicos y reduciendo la complejidad espacial y temporal en procesos críticos."
     ]
@@ -161,3 +161,57 @@ export const education: Education = {
   startDate: "Sep 2019",
   endDate: "Jul 2024"
 };
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export const roles: string[] = ["Analista Técnico", "Analista Funcional", "Backend Engineer", "QA Automation"];
+
+export const stats: Stat[] = [
+  { value: "4+", label: "años en proyectos corporativos" },
+  { value: "4", label: "roles: QA → Dev → Analista" },
+  { value: "B2C", label: "módulos de alto impacto" },
+  { value: "E2E", label: "del requisito al test" }
+];
+
+export const process: ProcessStep[] = [
+  {
+    step: "01",
+    title: "Descubrir",
+    description: "Sesiones en equipo con Product Owners para entender el problema de negocio, no solo la petición.",
+    icon: "heroicons:chat-bubble-left-right"
+  },
+  {
+    step: "02",
+    title: "Refinar",
+    description: "Junto al resto de analistas, convertimos necesidades en requisitos claros, criterios de aceptación y riesgos técnicos.",
+    icon: "heroicons:document-magnifying-glass"
+  },
+  {
+    step: "03",
+    title: "Diseñar",
+    description: "Arquitectura por capas, modelos de datos y contratos de API pensados para escalar.",
+    icon: "heroicons:squares-2x2"
+  },
+  {
+    step: "04",
+    title: "Construir",
+    description: "Java, Spring Boot y SQL optimizado. Clean Code y foco en rendimiento.",
+    icon: "heroicons:code-bracket"
+  },
+  {
+    step: "05",
+    title: "Validar",
+    description: "Tests unitarios, integración y E2E. Mi pasado en QA garantiza entregas sin sorpresas.",
+    icon: "heroicons:shield-check"
+  }
+];

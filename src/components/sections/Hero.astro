@@ -1,45 +1,48 @@
 ---
-import { profile } from '../../content/data';
-import Button from '../ui/Button.astro';
 import { Icon } from 'astro-icon/components';
+import { profile, roles, stats } from '../../content/data';
+const marquee = [...roles, ...roles, ...roles, ...roles];
 ---
 
-<section class="py-24 md:py-32">
-  <div class="max-w-5xl mx-auto px-6">
-    <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 mb-6">
-      <Icon name="heroicons:map-pin" class="w-4 h-4 text-emerald-500" />
-      <span>{profile.location}</span>
-    </div>
+<section id="top" class="relative mx-auto max-w-6xl px-4 pt-36 pb-16 sm:px-6 md:pt-44">
+  <div class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-3 py-1 font-mono text-xs text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-400">
+    <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span>
+    Abierto a colaborar en proyectos · {profile.location}
+  </div>
 
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100 mb-4">
-      {profile.name}
-    </h1>
+  <h1 class="animate-fade-up mt-8 font-display text-5xl leading-[0.95] font-bold tracking-tighter text-balance sm:text-7xl lg:text-8xl [animation-delay:100ms]">
+    Traduzco <span class="text-gray-400 dark:text-gray-600">negocio</span><br />
+    en <span class="bg-linear-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-teal-300">software que escala.</span>
+  </h1>
 
-    <p class="text-lg md:text-xl text-emerald-700 dark:text-emerald-400 font-semibold mb-8">
-      {profile.title}
+  <div class="animate-fade-up mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end [animation-delay:200ms]">
+    <p class="max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+      Soy <strong class="font-semibold text-gray-900 dark:text-white">{profile.name}</strong>, analista técnico/funcional e ingeniero backend.
+      Dentro de un equipo de analistas, aporto el puente entre negocio y desarrollo: del requisito ambiguo a la arquitectura, el código y el test.
     </p>
-
-    <p class="text-base md:text-lg leading-relaxed text-gray-600 dark:text-gray-400 max-w-3xl mb-10">
-      {profile.bio}
-    </p>
-
-    <div class="flex flex-wrap gap-4">
-      <a href="/CV_Sergio_Zapata.pdf" download class="group flex flex-col items-center justify-center px-6 py-4 bg-emerald-600 text-white rounded-lg hover:bg-emerald-500 transition-all duration-200 hover:scale-105">
-        <Icon name="heroicons:document-arrow-down" class="w-8 h-8 mb-2" />
-        <span class="text-sm font-medium">Descargar CV</span>
+    <div class="flex flex-wrap gap-3">
+      <a href="#contacto" class="group inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 font-medium text-white transition hover:bg-emerald-600 dark:bg-white dark:text-gray-950 dark:hover:bg-emerald-400">
+        Contactar <Icon name="heroicons:arrow-up-right" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </a>
-      <a href={profile.github} target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center justify-center px-6 py-4 bg-emerald-500 text-gray-950 rounded-lg hover:bg-emerald-400 transition-all duration-200 hover:scale-105">
-        <Icon name="simple-icons:github" class="w-8 h-8 mb-2" />
-        <span class="text-sm font-medium">GitHub</span>
-      </a>
-      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center justify-center px-6 py-4 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-400 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-all duration-200 hover:scale-105">
-        <Icon name="simple-icons:linkedin" class="w-8 h-8 mb-2" />
-        <span class="text-sm font-medium">LinkedIn</span>
-      </a>
-      <a href={`mailto:${profile.email}`} class="group flex flex-col items-center justify-center px-6 py-4 border-2 border-emerald-500 text-emerald-700 dark:text-emerald-400 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-all duration-200 hover:scale-105">
-        <Icon name="heroicons:envelope" class="w-8 h-8 mb-2" />
-        <span class="text-sm font-medium">Email</span>
+      <a href="/CV_Sergio_Zapata.pdf" download class="inline-flex items-center gap-2 rounded-full border border-gray-300 px-6 py-3 font-medium transition hover:border-gray-900 dark:border-white/15 dark:hover:border-white">
+        <Icon name="heroicons:arrow-down-tray" class="size-4" /> CV
       </a>
     </div>
   </div>
+
+  <dl class="animate-fade-up mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 md:grid-cols-4 dark:border-white/10 dark:bg-white/10 [animation-delay:300ms]">
+    {stats.map((s) => (
+      <div class="bg-white p-6 dark:bg-gray-950">
+        <dt class="sr-only">{s.label}</dt>
+        <dd class="font-display text-4xl font-bold tracking-tight">{s.value}</dd>
+        <dd class="mt-1 text-sm text-gray-500">{s.label}</dd>
+      </div>
+    ))}
+  </dl>
 </section>
+
+<div aria-hidden="true" class="relative overflow-hidden border-y border-gray-200 py-5 dark:border-white/10">
+  <div class="animate-marquee flex w-max gap-10 font-display text-2xl font-semibold tracking-tight whitespace-nowrap text-gray-300 dark:text-gray-700">
+    {marquee.map((r) => (<span class="flex items-center gap-10">{r}<span class="text-emerald-500">✦</span></span>))}
+  </div>
+</div>

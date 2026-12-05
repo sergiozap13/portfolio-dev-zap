@@ -1,39 +1,31 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { profile } from '../../content/data';
-
-const currentYear = new Date().getFullYear();
-
-const socialLinks = [
-  { href: profile.github, icon: 'simple-icons:github', label: 'GitHub' },
-  { href: profile.linkedin, icon: 'simple-icons:linkedin', label: 'LinkedIn' },
-  { href: `mailto:${profile.email}`, icon: 'heroicons:envelope', label: 'Email' }
+const links = [
+  { href: `mailto:${profile.email}`, label: "Email", icon: "heroicons:envelope" },
+  { href: profile.linkedin, label: "LinkedIn", icon: "simple-icons:linkedin" },
+  { href: profile.github, label: "GitHub", icon: "simple-icons:github" }
 ];
 ---
 
-<footer class="border-t border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
-  <div class="max-w-5xl mx-auto px-6 py-8">
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-6">
-        {socialLinks.map((link) => (
-          <a 
-            href={link.href} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            aria-label={link.label}
-            class="text-gray-600 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-          >
-            <Icon name={link.icon} class="w-6 h-6" />
-          </a>
-        ))}
-      </div>
-      
-      <p class="text-sm text-gray-600 dark:text-gray-400">
-        © {currentYear} Sergio Zapata. Todos los derechos reservados.
-      </p>
-    </div>
-    <p class="text-xs text-center text-gray-500 dark:text-gray-600 opacity-50 mt-4">
-      Built with Astro & Tailwind. Zero JS. 100/100 Lighthouse Performance.
-    </p>
+<footer id="contacto" class="mx-auto max-w-6xl scroll-mt-24 px-4 pt-24 pb-10 sm:px-6">
+  <div class="reveal relative overflow-hidden rounded-[2rem] bg-gray-900 p-8 text-white sm:p-14 dark:bg-white/[0.03] dark:ring-1 dark:ring-white/10">
+    <div aria-hidden="true" class="absolute -right-32 -bottom-32 size-96 rounded-full bg-emerald-500/30 blur-3xl"></div>
+    <p class="font-mono text-xs tracking-widest text-emerald-400 uppercase">// Contacto</p>
+    <h2 class="relative mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-balance sm:text-6xl">¿Tienes una idea o un proyecto en mente?</h2>
+    <p class="relative mt-4 max-w-2xl text-lg text-gray-400">Siempre estoy abierto a escuchar propuestas: colaboraciones con empresas, proyectos personales o iniciativas emprendedoras.</p>
+    <a href={`mailto:${profile.email}`} class="group relative mt-10 inline-flex items-center gap-3 font-display text-xl font-semibold break-all text-emerald-400 sm:text-3xl">
+      {profile.email}
+      <Icon name="heroicons:arrow-up-right" class="size-6 shrink-0 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+    </a>
+    <ul class="relative mt-10 flex flex-wrap gap-3">
+      {links.map((l) => (
+        <li><a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm transition hover:border-emerald-400 hover:text-emerald-400"><Icon name={l.icon} class="size-4" />{l.label}</a></li>
+      ))}
+    </ul>
+  </div>
+  <div class="mt-10 flex flex-col justify-between gap-2 font-mono text-xs text-gray-500 sm:flex-row">
+    <p>© {new Date().getFullYear()} {profile.name}</p>
+    <p>Hecho con Astro + Tailwind · {profile.location}</p>
   </div>
 </footer>
