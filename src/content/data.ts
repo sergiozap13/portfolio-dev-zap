@@ -44,7 +44,7 @@ export const profile: Profile = {
   name: "Sergio Zapata de la Hoz",
   title: "Ingeniero de Software Backend",
   location: "Córdoba, España",
-  email: "sergiozap1@gmail.com",
+  email: "contact@sergiozap.dev",
   phone: "+34 656 791 696",
   github: "https://github.com/sergiozap13",
   linkedin: "https://www.linkedin.com/in/sergio-zapata-de-la-hoz-80a437185/",
