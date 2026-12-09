@@ -5,12 +5,12 @@ const navLinks = [
   { href: "#proceso", label: "Proceso" },
   { href: "#experiencia", label: "Experiencia" },
   { href: "#proyectos", label: "Proyectos" },
-  { href: "#stack", label: "Stack" },
-  { href: "#contacto", label: "Contacto" }
+  { href: "#stack", label: "Stack" }
 ];
 ---
 
-<header class="fixed inset-x-0 top-4 z-50 px-4">
+<div aria-hidden="true" class="animate-progress fixed inset-x-0 top-0 z-[60] h-0.5 origin-left scale-x-0 bg-linear-to-r from-emerald-500 to-teal-400"></div>
+<header class="animate-fade-up fixed inset-x-0 top-4 z-50 px-4">
   <nav class="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-gray-200/80 bg-white/70 py-2 pr-2 pl-5 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/60">
     <a href="#top" class="font-display text-sm font-bold tracking-tight">
       SZ<span class="text-emerald-600 dark:text-emerald-400">.</span>
@@ -25,7 +25,7 @@ const navLinks = [
         <Icon name="heroicons:sun" class="hidden size-5 dark:block" />
         <Icon name="heroicons:moon" class="size-5 dark:hidden" />
       </button>
-      <a href="#contacto" class="rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-600 dark:bg-emerald-500 dark:text-gray-950 dark:hover:bg-emerald-400">Hablemos</a>
+      <a href="#contacto" class="rounded-full bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-600 dark:bg-emerald-500 dark:text-gray-950 dark:hover:bg-emerald-400">Contacto</a>
     </div>
   </nav>
 </header>

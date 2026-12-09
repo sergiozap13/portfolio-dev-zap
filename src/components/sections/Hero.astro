@@ -4,18 +4,33 @@ import { profile, roles, stats } from '../../content/data';
 const marquee = [...roles, ...roles, ...roles, ...roles];
 ---
 
-<section id="top" class="relative mx-auto max-w-6xl px-4 pt-36 pb-16 sm:px-6 md:pt-44">
+<section id="top" data-spotlight class="group/hero relative mx-auto max-w-6xl px-4 pt-36 pb-16 sm:px-6 md:pt-44">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/hero:opacity-100 bg-[radial-gradient(500px_circle_at_var(--x,50%)_var(--y,30%),rgb(16_185_129/0.10),transparent_60%)]"></div>
   <div class="animate-fade-up inline-flex items-center gap-2 rounded-full border border-emerald-600/20 bg-emerald-50 px-3 py-1 font-mono text-xs text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-400">
     <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span>
     Abierto a colaborar en proyectos · {profile.location}
   </div>
 
-  <h1 class="animate-fade-up mt-8 font-display text-5xl leading-[0.95] font-bold tracking-tighter text-balance sm:text-7xl lg:text-8xl [animation-delay:100ms]">
-    Del <span class="text-gray-400 dark:text-gray-600">requisito</span><br />
-    al <span class="bg-linear-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent dark:from-emerald-400 dark:to-teal-300">código en producción.</span>
+  <h1 class="mt-8 font-display text-5xl leading-none font-bold tracking-tighter sm:text-6xl lg:text-7xl" aria-label="Hola, soy Sergio.">
+    <span aria-hidden="true" class="block text-gray-400 dark:text-gray-600">
+      {"Hola, soy".split("").map((c, i) => (<span class="animate-letter inline-block whitespace-pre" style={`animation-delay:${i * 35}ms`}>{c}</span>))}
+    </span>
+    <span aria-hidden="true" class="block">
+      {"Sergio.".split("").map((c, i) => (<span class={`animate-letter inline-block ${c === "." ? "text-emerald-500 dark:text-emerald-400" : ""}`} style={`animation-delay:${350 + i * 55}ms`}>{c}</span>))}
+    </span>
   </h1>
 
-  <div class="animate-fade-up mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end [animation-delay:200ms]">
+  <p class="animate-fade-up mt-6 flex flex-wrap items-center gap-x-3 font-mono text-base text-gray-500 sm:text-lg [animation-delay:700ms]" aria-label={roles.join(", ")}>
+    <span class="text-emerald-600 dark:text-emerald-400">~/</span>
+    <span aria-hidden="true" class="relative inline-flex h-[1.5em] overflow-hidden">
+      <span class="animate-roles flex flex-col text-gray-900 dark:text-white">
+        {[...roles, roles[0]].map((r) => (<span class="h-[1.5em] leading-[1.5em]">{r}</span>))}
+      </span>
+    </span>
+    <span aria-hidden="true" class="animate-blink -ml-2 inline-block h-[1.1em] w-2 bg-emerald-500"></span>
+  </p>
+
+  <div class="animate-fade-up mt-12 grid gap-8 md:grid-cols-[1fr_auto] md:items-end [animation-delay:850ms]">
     <p class="max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-400">
       Soy <strong class="font-semibold text-gray-900 dark:text-white">{profile.name}</strong>, analista técnico/funcional e ingeniero backend.
       Dentro de un equipo de analistas, aporto el puente entre negocio y desarrollo: del requisito ambiguo a la arquitectura, el código y el test.
@@ -30,9 +45,9 @@ const marquee = [...roles, ...roles, ...roles, ...roles];
     </div>
   </div>
 
-  <dl class="animate-fade-up mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 md:grid-cols-4 dark:border-white/10 dark:bg-white/10 [animation-delay:300ms]">
+  <dl class="animate-fade-up mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 md:grid-cols-4 dark:border-white/10 dark:bg-white/10 [animation-delay:1000ms]">
     {stats.map((s) => (
-      <div class="bg-white p-6 dark:bg-gray-950">
+      <div class="bg-white p-6 transition-colors hover:bg-emerald-50 dark:bg-gray-950 dark:hover:bg-emerald-400/5">
         <dt class="sr-only">{s.label}</dt>
         <dd class="font-display text-4xl font-bold tracking-tight">{s.value}</dd>
         <dd class="mt-1 text-sm text-gray-500">{s.label}</dd>

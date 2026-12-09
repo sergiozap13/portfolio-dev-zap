@@ -33,7 +33,10 @@ const {
   </head>
   <body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 font-sans antialiased overflow-x-hidden selection:bg-emerald-500 selection:text-gray-950">
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(to_right,rgb(0_0_0/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(0_0_0/0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
-    <div aria-hidden="true" class="pointer-events-none fixed -top-40 left-1/2 -z-10 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-emerald-500/15 blur-[120px]"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 -top-40 -z-10 flex justify-center">
+      <div class="animate-drift h-[500px] w-[700px] rounded-full bg-emerald-500/15 blur-[120px] will-change-transform"></div>
+      <div class="animate-drift -ml-60 h-[400px] w-[500px] rounded-full bg-teal-400/10 blur-[120px] will-change-transform [animation-delay:-11s]"></div>
+    </div>
     <slot />
     <script>
       document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
@@ -46,6 +49,14 @@ const {
         if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
       }), { threshold: 0.12 });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      const spot = document.querySelector('[data-spotlight]');
+      if (spot && matchMedia('(pointer: fine)').matches) {
+        spot.addEventListener('pointermove', (e) => {
+          const r = spot.getBoundingClientRect();
+          spot.style.setProperty('--x', `${e.clientX - r.left}px`);
+          spot.style.setProperty('--y', `${e.clientY - r.top}px`);
+        }, { passive: true });
+      }
     </script>
   </body>
 </html>

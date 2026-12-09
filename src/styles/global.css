@@ -8,10 +8,30 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --animate-marquee: marquee 40s linear infinite;
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-letter: letter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-roles: roles 10s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  --animate-blink: blink 1s steps(2, start) infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
 
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes letter {
+    from { opacity: 0; transform: translateY(0.4em) rotate(6deg); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes roles {
+    0%, 20% { transform: translateY(0); }
+    25%, 45% { transform: translateY(-20%); }
+    50%, 70% { transform: translateY(-40%); }
+    75%, 95% { transform: translateY(-60%); }
+    100% { transform: translateY(-80%); }
+  }
+  @keyframes blink { to { visibility: hidden; } }
+  @keyframes drift {
+    from { transform: translate3d(-10%, 0, 0) scale(1); }
+    to { transform: translate3d(10%, 8%, 0) scale(1.15); }
   }
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(24px); }
@@ -21,8 +41,14 @@
 
 html { scroll-behavior: smooth; }
 
+@keyframes progress { to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll()) {
+  .animate-progress { animation: progress linear both; animation-timeline: scroll(root); }
+}
+
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
+.reveal-stagger > * { transition-delay: calc(var(--i, 0) * 80ms); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
