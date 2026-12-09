@@ -39,7 +39,10 @@
   }
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; interpolate-size: allow-keywords; }
+
+details::details-content { height: 0; overflow: clip; transition: height .4s cubic-bezier(.2,.7,.2,1), content-visibility .4s allow-discrete; }
+details[open]::details-content { height: auto; }
 
 @keyframes progress { to { transform: scaleX(1); } }
 @supports (animation-timeline: scroll()) {
